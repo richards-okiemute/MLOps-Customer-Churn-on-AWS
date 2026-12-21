@@ -3,7 +3,9 @@ __pycache__/
 .venv/
 .env
 *.pem
-data/
 models/*.pkl
 .dvc/cache
 .dvc/tmp
+.dvc
+
+.mlops-churn/
