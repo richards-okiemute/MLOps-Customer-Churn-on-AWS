@@ -6,5 +6,8 @@ metadata:
 spec:
   predictor:
     serviceAccountName: sa-s3-access
-    sklearn:
+    model:
+      modelFormat:
+        name: sklearn
+      runtime: kserve-sklearnserver
       storageUri: s3://dvc-mlops-churn-bucket77/models/churn_model.pkl
