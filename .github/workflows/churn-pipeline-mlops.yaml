@@ -1,0 +1,62 @@
+name: MLOps Churn Prediction Pipeline
+
+on:
+  push:
+    branches: [cicd-pipeline]
+    paths:
+      - train.py
+      - generate_data.py
+      - requirements.txt
+      - .github/workflows/churn-pipeline-mlops.yaml
+
+env:
+  AWS_REGION: us-east-1
+  S3_BUCKET: dvc-mlops-churn-bucket77
+
+jobs:
+  train-and-deploy-model:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Python Environment
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create output folders
+        run: mkdir -p data models
+
+      - name: Generate dataset
+        run: python generate_data.py
+
+      - name: Train ML Model
+        run: python train.py
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload model to S3
+        run: |
+          aws s3 cp models/churn_model.pkl \
+            s3://${{ env.S3_BUCKET }}/models/${{ github.sha }}/churn_model.pkl
+
+      - name: Update model path in manifest
+        run: |
+          sed -i "s|storageUri:.*|storageUri: s3://${{ env.S3_BUCKET }}/models/${{ github.sha }}/churn_model.pkl|" k8s/inference.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add k8s/inference.yaml
+          git commit -m "Update model to ${{ github.sha }}"
+          git push
