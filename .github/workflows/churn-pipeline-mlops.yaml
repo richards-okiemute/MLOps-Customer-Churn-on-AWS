@@ -49,8 +49,9 @@ jobs:
 
       - name: Upload model to S3
         run: |
-          aws s3 cp models/churn_model.pkl \
-            s3://${{ env.S3_BUCKET }}/models/${{ github.sha }}/churn_model.pkl
+          MODEL_URI="s3://${{ env.S3_BUCKET }}/models/${{ github.sha }}/churn_model.pkl"
+          aws s3 cp models/churn_model.pkl "$MODEL_URI"
+          echo "Model pushed successfully to $MODEL_URI
 
       - name: Update model path in manifest
         run: |
