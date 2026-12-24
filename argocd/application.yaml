@@ -6,15 +6,15 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/your-org/churn-model
-    targetRevision: HEAD
+    repoURL: https://github.com/richards-okiemute/MLOps-Customer-Churn-on-AWS.git
+    targetRevision: cicd-pipeline
     path: k8s
   destination:
     server: https://kubernetes.default.svc
     namespace: churn-model
   syncPolicy:
     automated:
-      prune: true
-      selfHeal: true
+      prune: true      # delete resources removed from Git
+      selfHeal: true   # undo manual changes in the cluster
     syncOptions:
-    - CreateNamespace=true
+      - CreateNamespace=true
