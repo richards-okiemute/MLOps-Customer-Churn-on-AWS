@@ -10,4 +10,4 @@ spec:
       modelFormat:
         name: sklearn
       runtime: kserve-sklearnserver
-      storageUri: s3://dvc-mlops-churn-bucket77/models/376f1600da689b30f4591e0d57edb4762a43ebe9/churn_model.pkl
+      storageUri: s3://dvc-mlops-churn-bucket77/models/deaffb3f41c135a0d2c74a1a6d08dbe75fd16a89/churn_model.pkl
