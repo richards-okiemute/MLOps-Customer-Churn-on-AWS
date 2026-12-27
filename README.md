@@ -100,10 +100,6 @@ kubectl delete ingress churn-alb -n churn-model
 eksctl delete cluster --name <CLUSTER_NAME> --region us-east-1
 ```
 
-## Credit
-
-Based on [Realtime-MLOps-Project](https://github.com/iam-veeramalla/Realtime-MLOps-Project), with my own changes to security, CI/CD, serving configuration and ingress.
-
 ## Author
 
 Richards Okiemute
